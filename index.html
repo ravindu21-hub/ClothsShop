@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCS Cloths Shop – Upgrade Your Style</title>
+<meta name="description" content="Fashionable, quality clothing at affordable prices.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👕%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container nav">
+    <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    <a href="#home" class="logo">TCS<span> Cloths Shop</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#shop" data-cat="men">Men</a>
+      <a href="#shop" data-cat="women">Women</a>
+      <a href="#shop" data-cat="kids">Kids</a>
+      <a href="#new">New Arrivals</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-icons">
+      <button class="icon-btn" id="searchBtn" aria-label="Search">🔍</button>
+      <button class="icon-btn" id="wishBtn" aria-label="Wishlist">♡<span class="badge" id="wishCount">0</span></button>
+      <button class="icon-btn" id="cartBtn" aria-label="Cart">🛒<span class="badge" id="cartCount">0</span></button>
+    </div>
+  </div>
+  <div class="searchbar" id="searchbar">
+    <div class="container"><input type="search" id="searchInput" placeholder="Search for shirts, dresses, jeans…"></div>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="view-home">
+  <div class="hero">
+    <div class="container hero-content">
+      <p class="eyebrow">New Season Collection</p>
+      <h1>Upgrade Your Style with TCS</h1>
+      <p>Discover the latest fashion trends at affordable prices.</p>
+      <a href="#shop" class="btn btn-light" data-cat="all">Shop Now</a>
+    </div>
+  </div>
+
+  <div class="container section">
+    <h2 class="title">Shop by Category</h2>
+    <div class="cats">
+      <a href="#shop" class="cat" data-cat="men" style="--img:url('https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=600&q=70')"><span>Men’s Clothing</span></a>
+      <a href="#shop" class="cat" data-cat="women" style="--img:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=70')"><span>Women’s Clothing</span></a>
+      <a href="#shop" class="cat" data-cat="kids" style="--img:url('https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?auto=format&fit=crop&w=600&q=70')"><span>Kids’ Clothing</span></a>
+      <a href="#shop" class="cat" data-cat="accessories" style="--img:url('https://images.unsplash.com/photo-1523206485973-5a8fb2ab6c5e?auto=format&fit=crop&w=600&q=70')"><span>Accessories</span></a>
+    </div>
+  </div>
+
+  <div class="container section" id="shop">
+    <h2 class="title">Featured Products</h2>
+    <div class="toolbar">
+      <div class="chips" id="chips">
+        <button class="chip active" data-cat="all">All</button>
+        <button class="chip" data-cat="men">Men</button>
+        <button class="chip" data-cat="women">Women</button>
+        <button class="chip" data-cat="kids">Kids</button>
+        <button class="chip" data-cat="accessories">Accessories</button>
+        <button class="chip" data-cat="wishlist">♥ Wishlist</button>
+      </div>
+      <select id="sortSelect" aria-label="Sort products">
+        <option value="default">Sort: Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </div>
+
+  <div class="container section" id="new">
+    <h2 class="title">New Arrivals</h2>
+    <div class="grid" id="newGrid"></div>
+  </div>
+
+  <div class="container section" id="offers">
+    <div class="offer">
+      <div>
+        <p class="eyebrow">Limited Time Offer</p>
+        <h2>Get 20% Off Your Order</h2>
+        <p>Use code <strong>TCS20</strong> at checkout. Valid on orders over Rs. 10,000.</p>
+      </div>
+      <button class="btn btn-light" id="copyCode">Copy Code</button>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKOUT -->
+<section class="view container section" id="view-checkout" hidden>
+  <h2 class="title">Checkout</h2>
+  <div class="success" id="orderSuccess" hidden></div>
+  <div class="checkout" id="checkoutWrap">
+    <form id="checkoutForm" novalidate>
+      <label>Full Name<input name="name" required minlength="3" autocomplete="name"></label>
+      <label>Email Address<input type="email" name="email" required autocomplete="email"></label>
+      <label>Phone Number<input type="tel" name="phone" required pattern="[0-9+ ]{9,15}" placeholder="07X XXX XXXX" autocomplete="tel"></label>
+      <label>Delivery Address<textarea name="address" rows="3" required minlength="8"></textarea></label>
+      <div class="pay"><label><input type="radio" checked disabled> 💵 Cash on Delivery</label></div>
+      <p class="error" id="formError"></p>
+      <button class="btn btn-dark" type="submit">Place Order</button>
+    </form>
+    <aside class="summary">
+      <h3>Order Summary</h3>
+      <div id="summaryItems"></div>
+      <div class="row"><span>Delivery</span><span>Rs. 350</span></div>
+      <div class="row total"><span>Total</span><span id="summaryTotal">Rs. 0</span></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="view" id="view-about" hidden>
+  <div class="page-hero"><h1>About TCS Cloths Shop</h1></div>
+  <div class="container section about">
+    <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=800&q=70" alt="Inside our store">
+    <div>
+      <h2>Style for everyone, at honest prices</h2>
+      <p>TCS Cloths Shop is a clothing store focused on fashionable, good-quality clothing at affordable prices. We bring together the latest trends for men, women and kids so that looking good never has to cost a fortune.</p>
+      <p>Every piece is selected for comfort, durability and design. From everyday basics to special-occasion outfits, we are here to help you upgrade your style.</p>
+      <div class="stats"><div><strong>5,000+</strong>Happy customers</div><div><strong>500+</strong>Styles</div><div><strong>7 days</strong>Easy exchange</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="view" id="view-contact" hidden>
+  <div class="page-hero"><h1>Contact Us</h1></div>
+  <div class="container section checkout">
+    <form id="contactForm" novalidate>
+      <label>Your Name<input name="name" required></label>
+      <label>Email<input type="email" name="email" required></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <p class="error" id="contactError"></p>
+      <button class="btn btn-dark" type="submit">Send Message</button>
+    </form>
+    <aside class="summary">
+      <h3>Get in Touch</h3>
+      <p>📞 +94 77 123 4567</p>
+      <p>✉️ hello@tcsclothsshop.lk</p>
+      <p>📍 No. 123, Main Street, Negombo, Sri Lanka</p>
+      <div class="map">Map placeholder</div>
+      <p class="social"><a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a></p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div><h3>TCS Cloths Shop</h3><p>Fashionable, quality clothing at affordable prices.</p></div>
+    <div><h4>Quick Links</h4><a href="#home">Home</a><a href="#shop">Shop</a><a href="#new">New Arrivals</a><a href="#offers">Offers</a></div>
+    <div><h4>Company</h4><a href="#about">About Us</a><a href="#contact">Contact</a><a href="admin-login.html">Admin Login</a></div>
+    <div><h4>Contact</h4><p>+94 77 123 4567</p><p>hello@tcsclothsshop.lk</p>
+      <p class="social"><a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a> <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a> <a href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a></p></div>
+  </div>
+  <p class="copy">© <span id="year"></span> TCS Cloths Shop. All rights reserved.</p>
+</footer>
+
+<!-- Cart drawer -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="drawer-head"><h3>Your Cart</h3><button class="icon-btn" id="closeCart" aria-label="Close">✕</button></div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="row total"><span>Total</span><span id="cartTotal">Rs. 0</span></div>
+    <button class="btn btn-dark" id="checkoutBtn">Checkout</button>
+  </div>
+</aside>
+
+<!-- Quick view -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="catalog.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

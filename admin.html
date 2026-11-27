@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard – TCS Cloths Shop</title>
+<script>if (sessionStorage.getItem('tcs_admin') !== '1') location.replace('admin-login.html');</script>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="atop">
+  <strong class="alogo">TCS <span>Admin</span></strong>
+  <div>
+    <a class="btn-sm" href="index.html" target="_blank" rel="noopener">View Store</a>
+    <button class="btn-sm dark" id="logout">Logout</button>
+  </div>
+</header>
+
+<main class="awrap">
+  <section class="stats">
+    <div class="stat"><span>Total Products</span><strong id="stProducts">0</strong></div>
+    <div class="stat"><span>Total Categories</span><strong id="stCats">0</strong></div>
+    <div class="stat"><span>Units in Stock</span><strong id="stStock">0</strong></div>
+    <div class="stat"><span>Low / Out of Stock</span><strong id="stLow">0</strong></div>
+  </section>
+
+  <section class="panel">
+    <h2>Recently Added Products</h2>
+    <div class="recent" id="recent"></div>
+  </section>
+
+  <section class="panel">
+    <div class="ptop">
+      <h2>Product Management</h2>
+      <button class="btn-sm dark" id="addBtn">+ Add New Product</button>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="Search products…">
+      <select id="catFilter">
+        <option value="all">All categories</option>
+        <option value="men">Men</option><option value="women">Women</option>
+        <option value="kids">Kids</option><option value="accessories">Accessories</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<!-- Add / Edit modal -->
+<div class="amodal" id="formModal" hidden>
+  <form class="abox" id="productForm" novalidate>
+    <div class="ptop"><h2 id="formTitle">Add New Product</h2><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+    <div class="fgrid">
+      <label class="full">Product Name<input id="fName" required maxlength="80"></label>
+      <label class="full">Description<textarea id="fDesc" rows="3" maxlength="500"></textarea></label>
+      <label>Category
+        <select id="fCat"><option value="men">Men</option><option value="women">Women</option><option value="kids">Kids</option><option value="accessories">Accessories</option></select>
+      </label>
+      <label>Quantity<input id="fQty" type="number" min="0" step="1" value="0"></label>
+      <label>Price (Rs.)<input id="fPrice" type="number" min="1" step="1"></label>
+      <label>Discount Price (Rs.) <small>optional</small><input id="fDisc" type="number" min="0" step="1"></label>
+      <fieldset class="full"><legend>Available Sizes</legend>
+        <div class="checks" id="fSizes">
+          <label><input type="checkbox" value="S">S</label><label><input type="checkbox" value="M">M</label>
+          <label><input type="checkbox" value="L">L</label><label><input type="checkbox" value="XL">XL</label>
+          <label><input type="checkbox" value="XXL">XXL</label>
+        </div>
+      </fieldset>
+      <label class="full">Available Colors <small>comma separated, e.g. Black, Navy, Red</small><input id="fColors"></label>
+      <label class="full chk"><input type="checkbox" id="fNew"> Show in “New Arrivals”</label>
+    </div>
+
+    <fieldset class="images"><legend>Product Images</legend>
+      <div class="upload-row">
+        <button type="button" class="btn-sm" id="mainBtn">⬆ Upload Main Image</button>
+        <button type="button" class="btn-sm" id="moreBtn">＋ Add More Images</button>
+        <small>Previews appear below before saving. Click “Set Main” to choose the main photo.</small>
+      </div>
+      <div class="gallery" id="gallery"></div>
+      <input type="file" id="mainFile" accept="image/*" hidden>
+      <input type="file" id="moreFile" accept="image/*" multiple hidden>
+      <input type="file" id="replFile" accept="image/*" hidden>
+    </fieldset>
+
+    <p class="error" id="formError"></p>
+    <div class="actions"><button type="button" class="btn-sm" data-close>Cancel</button><button type="submit" class="btn-sm dark">Save Product</button></div>
+  </form>
+</div>
+
+<!-- Delete confirmation -->
+<div class="amodal" id="confirmModal" hidden>
+  <div class="abox small">
+    <h2>Delete product?</h2>
+    <p id="confirmMsg"></p>
+    <div class="actions"><button class="btn-sm" data-close>Cancel</button><button class="btn-sm danger" id="confirmDel">Yes, Delete</button></div>
+  </div>
+</div>
+
+<div class="atoast" id="atoast"></div>
+<script src="catalog.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

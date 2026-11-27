@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Login – TCS Cloths Shop</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="login-page">
+<form class="login-box" id="loginForm" novalidate>
+  <h1>TCS <span>Admin</span></h1>
+  <p class="hint">Sign in to manage the TCS Cloths Shop catalogue.</p>
+  <label>Username<input id="user" autocomplete="username" required></label>
+  <label>Password<input id="pass" type="password" autocomplete="current-password" required></label>
+  <p class="error" id="err"></p>
+  <button class="btn-sm dark wide" type="submit">Login</button>
+  <a class="back" href="index.html">← Back to store</a>
+</form>
+<script src="catalog.js"></script>
+<script>
+  if (Catalog.isAdmin()) location.replace('admin.html');
+  document.getElementById('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (Catalog.login(document.getElementById('user').value.trim(), document.getElementById('pass').value)) {
+      location.href = 'admin.html';
+    } else {
+      document.getElementById('err').textContent = 'Invalid username or password.';
+    }
+  });
+</script>
+</body>
+</html>
